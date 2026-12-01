@@ -15,7 +15,7 @@ fully offline web bundle, custom native UX, and cloud builds via GitHub Actions.
 
 ## Repository
 
-`https://github.com/sastishopping/masar-almutamar-mobile`
+`https://github.com/sastishoppingstore/masar-almutamar-mobile`
 
 ## ⚠️ GitHub account prerequisite (one-time)
 
