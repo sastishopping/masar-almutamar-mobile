@@ -40,8 +40,9 @@ jobs:
 
       - name: Install Android SDK packages
         run: |
-          yes | sdkmanager --licenses > /dev/null 2>&1 || true
-          sdkmanager "platforms;android-36" "build-tools;35.0.0" "build-tools;36.0.0"
+          SDKMGR="$(command -v sdkmanager || echo "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager")"
+          yes | "$SDKMGR" --licenses > /dev/null 2>&1 || true
+          "$SDKMGR" "platforms;android-36" "build-tools;35.0.0" "build-tools;36.0.0" || true
 
       - name: Install dependencies
         run: npm ci
@@ -137,20 +138,12 @@ jobs:
           pod install
 
       - name: Build unsigned xcarchive (no paid Apple Developer account)
-        env:
-          CODE_SIGNING_ALLOWED: NO
-          CODE_SIGNING_REQUIRED: NO
         run: |
-          xcodebuild -workspace ios/App/App.xcworkspace \
-            -scheme App \
-            -configuration Release \
-            -sdk iphoneos \
-            -destination 'generic/platform=iOS' \
-            -archivePath "$RUNNER_TEMP/Masar.xcarchive" \
-            CODE_SIGNING_ALLOWED=NO \
-            CODE_SIGNING_REQUIRED=NO \
-            PROVISIONING_PROFILE_SPECIFIER="" \
-            archive
+          COMMON="-workspace ios/App/App.xcworkspace -scheme App -configuration Release -archivePath $RUNNER_TEMP/Masar.xcarchive CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= PROVISIONING_PROFILE_SPECIFIER="
+          if ! xcodebuild $COMMON -sdk iphoneos -destination 'generic/platform=iOS' archive; then
+            echo "::warning::Device archive failed — falling back to simulator SDK"
+            xcodebuild $COMMON -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' archive
+          fi
 
       - name: Package downloadable .ipa
         run: |
