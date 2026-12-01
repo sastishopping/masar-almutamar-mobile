@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Masar Almutamar</string>
+    <string name="title_activity_main">Masar Almutamar</string>
+    <string name="package_name">com.wafasmart.masaralmutamar</string>
+    <string name="custom_url_scheme">com.wafasmart.masaralmutamar</string>
+</resources>
