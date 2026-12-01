@@ -17,6 +17,14 @@ fully offline web bundle, custom native UX, and cloud builds via GitHub Actions.
 
 `https://github.com/sastishopping/masar-almutamar-mobile`
 
+## ⚠️ GitHub account prerequisite (one-time)
+
+The account used to create this repo currently has **no verified email address**,
+and GitHub refuses to run Actions until one is verified. Open
+`https://github.com/settings/emails`, verify `sastishopping.store@gmail.com`
+(or add/verify any email you control), then re-run the workflow from
+**Actions → Build Mobile Apps → Run workflow**. No code changes are needed.
+
 ## Quick start (local)
 
 ```bash
