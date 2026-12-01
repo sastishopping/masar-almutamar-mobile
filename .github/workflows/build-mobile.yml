@@ -50,6 +50,7 @@ jobs:
 
       - name: Generate native icons & splash screens
         run: |
+          mkdir -p ios/App/App/Assets.xcassets/AppIcon.appiconset ios/App/App/Assets.xcassets/Splash.imageset
           if [ -f assets/icon.png ] && [ -f assets/splash.png ]; then
             npx capacitor-assets generate
           else
@@ -123,6 +124,7 @@ jobs:
 
       - name: Generate native icons & splash screens
         run: |
+          mkdir -p ios/App/App/Assets.xcassets/AppIcon.appiconset ios/App/App/Assets.xcassets/Splash.imageset
           if [ -f assets/icon.png ] && [ -f assets/splash.png ]; then
             npx capacitor-assets generate
           else
@@ -132,15 +134,12 @@ jobs:
       - name: Build offline web bundle
         run: npm run build:web
 
-      - name: Sync iOS & install CocoaPods
-        run: |
-          npx cap sync ios
-          cd ios/App
-          pod install
+      - name: Sync iOS (Capacitor 8 uses Swift Package Manager)
+        run: npx cap sync ios
 
       - name: Build unsigned xcarchive (no paid Apple Developer account)
         run: |
-          COMMON="-workspace ios/App/App.xcworkspace -scheme App -configuration Release -archivePath $RUNNER_TEMP/Masar.xcarchive CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= PROVISIONING_PROFILE_SPECIFIER="
+          COMMON="-project ios/App/App.xcodeproj -scheme App -configuration Release -archivePath $RUNNER_TEMP/Masar.xcarchive CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= PROVISIONING_PROFILE_SPECIFIER="
           if ! xcodebuild $COMMON -sdk iphoneos -destination 'generic/platform=iOS' archive; then
             echo "::warning::Device archive failed — falling back to simulator SDK"
             xcodebuild $COMMON -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' archive
@@ -175,7 +174,7 @@ jobs:
       # Example after installing the cert into a temporary keychain and
       # placing the mobileprovision in ~/Library/MobileDevice/Provisioning Profiles:
       #
-      #   xcodebuild -workspace ios/App/App.xcworkspace -scheme App \
+      #   xcodebuild -project ios/App/App.xcodeproj -scheme App \
       #     -configuration Release -archivePath "$RUNNER_TEMP/Masar.xcarchive" \
       #     CODE_SIGN_IDENTITY="iPhone Distribution" \
       #     DEVELOPMENT_TEAM="$IOS_TEAM_ID" \
