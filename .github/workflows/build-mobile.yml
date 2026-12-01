@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   # ======================================================================
-  # JOB 1 — Android APK (ubuntu-latest, Java 17 Temurin)
+  # JOB 1 — Android APK (ubuntu-latest, Java 21 Temurin)
   # ======================================================================
   build-android:
     name: Android APK
@@ -32,11 +32,12 @@ jobs:
           node-version: '22'
           cache: npm
 
-      - name: Setup Java 17 (Temurin)
+      # Capacitor 8 compiles with Java 21 source level.
+      - name: Setup Java 21 (Temurin)
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
 
       - name: Install Android SDK packages
         run: |
